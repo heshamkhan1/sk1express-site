@@ -1,29 +1,32 @@
 ---
-// SK1 Express Ltd | Premium B2B Logistics Landing Page
+// SK1 Express Ltd | Single-Page Corporate B2B Logistics Landing Page
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SK1 Express Ltd | Dedicated Same Day Couriers Birmingham</title>
-    <meta name="description" content="Birmingham's premier dedicated same day courier service. Direct B2B logistics, zero transhipments, and nationwide delivery.">
-    
+    <title>SK1 Express Ltd | Dedicated Same Day Couriers Birmingham & UK</title>
+    <meta name="description" content="Birmingham's dedicated same day courier and B2B logistics partner. Direct transport, zero transhipments, 24/7 dispatch, and nationwide UK delivery.">
+
     <script is:inline src="https://cdn.tailwindcss.com"></script>
     <script is:inline>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
+                        navy: {
+                            950: '#0b1526',
+                            900: '#0f1d33',
+                            800: '#162845',
+                        },
                         brand: {
-                            dark: '#09090b', // Zinc 950 (Deepest Charcoal)
-                            light: '#fafafa', // Zinc 50 (Crisp White)
-                            accent: '#2563eb', // Royal Blue 600
-                            accentHover: '#1d4ed8' // Royal Blue 700
+                            accent: '#2563eb',
+                            accentHover: '#1d4ed8',
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
                     }
                 }
             }
@@ -32,312 +35,400 @@
     <style>
         html { scroll-behavior: smooth; }
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 4px;}
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0f1d33; border-radius: 4px; }
         details > summary { list-style: none; }
         details > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
-<body class="bg-brand-light text-gray-800 antialiased selection:bg-brand-accent selection:text-white">
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-accent selection:text-white">
 
-    <!-- Mobile-Optimized Header -->
-    <header class="fixed w-full bg-brand-dark/95 backdrop-blur-md border-b border-gray-800 z-50 transition-all shadow-sm">
-        <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-16">
+    <!-- Top Contact Utility Bar -->
+    <div class="bg-navy-950 text-slate-300 text-xs sm:text-sm border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-10 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <a href="tel:+441210000000" class="flex items-center gap-2 hover:text-white transition-colors font-medium">
+                    <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    0121 000 0000
+                </a>
+                <a href="mailto:enquiries@sk1express.uk" class="hidden sm:flex items-center gap-2 hover:text-white transition-colors">
+                    <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    enquiries@sk1express.uk
+                </a>
+            </div>
+            <div class="flex items-center gap-2 font-medium text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>24/7 UK Dispatch</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Navigation -->
+    <header class="sticky top-0 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <a href="/" class="text-2xl md:text-3xl font-black text-white tracking-tight">
-                    SK1 Express <span class="text-brand-accent font-bold text-lg">Ltd</span>
+                <a href="/" class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-lg bg-navy-900 text-white font-black flex items-center justify-center text-sm tracking-tight">SK1</span>
+                    <span class="text-xl sm:text-2xl font-black text-navy-900 tracking-tight">SK1 Express <span class="text-brand-accent font-bold text-base">Ltd</span></span>
                 </a>
 
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex gap-8 text-sm font-semibold text-gray-300 uppercase tracking-wide">
-                    <a href="#solutions" class="hover:text-white transition-colors">Solutions</a>
-                    <a href="#industries" class="hover:text-white transition-colors">Industries</a>
-                    <a href="#fleet" class="hover:text-white transition-colors">Fleet Specs</a>
-                    <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#services" class="hover:text-navy-900 transition-colors">Services</a>
+                    <a href="#about" class="hover:text-navy-900 transition-colors">Why Us</a>
+                    <a href="#fleet" class="hover:text-navy-900 transition-colors">Fleet</a>
+                    <a href="#sectors" class="hover:text-navy-900 transition-colors">Sectors</a>
+                    <a href="#faq" class="hover:text-navy-900 transition-colors">FAQ</a>
                 </nav>
 
-                <!-- CTA & Mobile Toggle -->
-                <div class="flex items-center gap-4">
-                    <a href="#quote" class="hidden sm:inline-flex bg-brand-accent hover:bg-brand-accentHover text-white px-6 py-2.5 rounded-lg font-bold uppercase text-sm tracking-wider transition-all shadow-lg shadow-brand-accent/20">
-                        Urgent Quote
+                <div class="flex items-center gap-3">
+                    <a href="#quote" class="hidden sm:inline-flex bg-brand-accent hover:bg-brand-accentHover text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-colors shadow-sm">
+                        Request a Quote
                     </a>
-                    <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden text-navy-900 p-2 rounded-lg hover:bg-slate-100">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
                 </div>
             </div>
         </div>
-        
+
         <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-gray-800">
-            <div class="px-6 pt-2 pb-6 space-y-2 flex flex-col font-bold text-gray-300 uppercase tracking-wide text-sm">
-                <a href="#solutions" class="block py-3 border-b border-gray-800">Solutions</a>
-                <a href="#industries" class="block py-3 border-b border-gray-800">Industries</a>
-                <a href="#fleet" class="block py-3 border-b border-gray-800">Fleet Specs</a>
-                <a href="#quote" class="block py-3 text-brand-accent">Get a Quote</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+            <div class="px-6 py-4 space-y-1 flex flex-col font-semibold text-slate-700 text-sm">
+                <a href="#services" class="py-2.5 border-b border-slate-100">Services</a>
+                <a href="#about" class="py-2.5 border-b border-slate-100">Why Us</a>
+                <a href="#fleet" class="py-2.5 border-b border-slate-100">Fleet</a>
+                <a href="#sectors" class="py-2.5 border-b border-slate-100">Sectors</a>
+                <a href="#faq" class="py-2.5 border-b border-slate-100">FAQ</a>
+                <a href="#quote" class="py-3 text-brand-accent font-bold">Request a Quote</a>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- Fixed Spacing Hero Section -->
-        <section class="relative pt-36 pb-20 md:pt-48 md:pb-32">
-            <div class="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?q=80&w=2070&auto=format&fit=crop" alt="Birmingham Logistics Hub" class="w-full h-full object-cover object-center" />
-                <div class="absolute inset-0 bg-brand-dark/85 mix-blend-multiply"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-transparent"></div>
+        <!-- Hero Section -->
+        <section class="relative bg-navy-900 text-white overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?q=80&w=2070&auto=format&fit=crop" alt="UK Logistics Fleet" class="w-full h-full object-cover object-center opacity-25" />
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-900/60"></div>
             </div>
 
-            <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 xl:px-16 w-full">
+            <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 md:py-28 lg:py-32">
                 <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-accent/10 border border-brand-accent/30 text-brand-accent font-bold text-xs uppercase tracking-widest mb-6 rounded-full backdrop-blur-sm">
-                        <span class="w-2 h-2 bg-brand-accent rounded-full animate-pulse"></span>
-                        24/7 Dispatch Operations
-                    </div>
-                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.1] tracking-tight mb-6">
-                        Dedicated Same Day <br />
-                        <span class="text-brand-accent">Delivery.</span>
+                    <p class="text-brand-accent font-bold text-xs sm:text-sm uppercase tracking-widest mb-4">Birmingham &amp; Nationwide UK Logistics</p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-6">
+                        Reliable Same Day &amp; Dedicated B2B Couriers.
                     </h1>
-                    <p class="text-lg sm:text-xl text-gray-300 mb-10 font-medium leading-relaxed max-w-2xl">
-                        When standard couriers fail, we deliver. Operating out of Birmingham, providing direct B2B transport with zero transhipments to any UK mainland destination. 
+                    <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mb-10">
+                        Operating 24/7 from the West Midlands, we provide direct point-to-point transport with zero transhipments, live GPS tracking, and instant proof of delivery across the UK mainland.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#quote" class="bg-brand-accent hover:bg-brand-accentHover text-white px-8 py-4 text-center font-bold uppercase tracking-wider text-lg rounded-xl transition-all shadow-lg shadow-brand-accent/20">
+                        <a href="#quote" class="bg-brand-accent hover:bg-brand-accentHover text-white px-8 py-4 rounded-lg font-bold text-center transition-colors shadow-lg shadow-brand-accent/25">
                             Get an Instant Quote
                         </a>
-                        <a href="tel:+441210000000" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 text-center font-bold uppercase tracking-wider text-lg rounded-xl transition-all backdrop-blur-sm">
-                            Call 07411 644 516
+                        <a href="tel:+441210000000" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-4 rounded-lg font-bold text-center transition-colors backdrop-blur-sm">
+                            Call 0121 000 0000
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Core Solutions (Staggered Layout) -->
-        <section id="solutions" class="py-16 lg:py-24 bg-white overflow-hidden">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-16">
-                <div class="mb-12 lg:mb-20 text-center max-w-3xl mx-auto">
-                    <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">Our Methodology</span>
-                    <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight">The Dedicated Difference.</h2>
-                </div>
-
-                <!-- Feature 1 -->
-                <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center mb-16 lg:mb-24">
-                    <div class="order-2 md:order-1">
-                        <div class="w-12 h-12 bg-brand-accent/10 text-brand-accent rounded-xl flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        <!-- Trust & Metrics Strip -->
+        <section class="bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-center sm:text-left">
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="w-11 h-11 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <h3 class="text-3xl font-bold text-brand-dark mb-4">Zero Transhipments. Zero Risk.</h3>
-                        <p class="text-gray-600 leading-relaxed text-lg mb-6">Standard networks push your cargo through automated hubs, swapping vehicles and increasing the risk of loss or damage. We eliminate the network entirely. Your freight is loaded onto a dedicated vehicle in Birmingham and driven directly to the receiver.</p>
-                        <ul class="space-y-4 font-medium text-brand-dark">
-                            <li class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg"><svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Exclusive use of the vehicle</li>
-                            <li class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg"><svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> No co-loading with other freight</li>
-                            <li class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg"><svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Direct point-to-point routing</li>
-                        </ul>
-                    </div>
-                    <!-- Auto-Adjusting Aspect Ratio Placeholder -->
-                    <div class="order-1 md:order-2 aspect-video md:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gray-100 shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1616431169559-b1d556536094?q=80&w=2070&auto=format&fit=crop" alt="Direct Transport Loading" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    <!-- Auto-Adjusting Aspect Ratio Placeholder -->
-                    <div class="aspect-video md:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gray-100 shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1551281434-2e90c7ce3ea3?q=80&w=2070&auto=format&fit=crop" alt="Logistics Monitoring" class="w-full h-full object-cover" />
-                    </div>
-                    <div class="pt-6 md:pt-0">
-                        <div class="w-12 h-12 bg-brand-accent/10 text-brand-accent rounded-xl flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                        </div>
-                        <h3 class="text-3xl font-bold text-brand-dark mb-4">Unbroken Chain of Custody.</h3>
-                        <p class="text-gray-600 leading-relaxed text-lg mb-6">For aerospace, medical, and legal sectors, accountability is non-negotiable. Our operations team tracks your dedicated driver via live GPS telemetry from the moment of dispatch until the digital proof of delivery is signed.</p>
-                        <ul class="space-y-4 font-medium text-brand-dark">
-                            <li class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg"><svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Live location updates available</li>
-                            <li class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg"><svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Instant electronic POD (ePOD)</li>
-                            <li class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg"><svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Single-driver accountability</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Industrial Sectors -->
-        <section id="industries" class="py-16 lg:py-24 bg-brand-light">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-16">
-                <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-                    <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">B2B Specialization</span>
-                    <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight mb-4">Sectors We Power.</h2>
-                    <p class="text-gray-600 text-lg">Providing mission-critical logistics pipelines for heavy industry, high-tech manufacturing, and professional services.</p>
-                </div>
-
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Industry -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow group">
-                        <div class="aspect-video w-full overflow-hidden bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?q=80&w=2070&auto=format&fit=crop" alt="Automotive" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        </div>
-                        <div class="p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-brand-dark mb-2">Automotive & Plant</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed">Line-stopping component delivery. Rapid response to prevent costly manufacturing downtime.</p>
+                        <div>
+                            <div class="font-bold text-navy-900">60-Min Collection</div>
+                            <div class="text-xs text-slate-500">Target across West Midlands</div>
                         </div>
                     </div>
-                    <!-- Industry -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow group">
-                        <div class="aspect-video w-full overflow-hidden bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=2079&auto=format&fit=crop" alt="Aerospace" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="w-11 h-11 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                         </div>
-                        <div class="p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-brand-dark mb-2">Aviation & Aerospace</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed">AOG (Aircraft on Ground) capable logistics. High-security transport for sensitive parts.</p>
+                        <div>
+                            <div class="font-bold text-navy-900">Goods in Transit</div>
+                            <div class="text-xs text-slate-500">Fully insured every load</div>
                         </div>
                     </div>
-                    <!-- Industry -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow group">
-                        <div class="aspect-video w-full overflow-hidden bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1587370560942-ad2a04eabb6d?q=80&w=2070&auto=format&fit=crop" alt="Medical" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="w-11 h-11 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                         </div>
-                        <div class="p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-brand-dark mb-2">Medical & Pharma</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed">Time-critical movement of laboratory samples, pharmaceutical supplies, and medical devices.</p>
+                        <div>
+                            <div class="font-bold text-navy-900">Zero Transhipments</div>
+                            <div class="text-xs text-slate-500">Dedicated direct vehicles</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="w-11 h-11 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <div>
+                            <div class="font-bold text-navy-900">Instant ePOD</div>
+                            <div class="text-xs text-slate-500">Signed delivery confirmation</div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Fleet Grid -->
-        <section id="fleet" class="py-16 lg:py-24 bg-brand-dark text-white">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-16">
+        <!-- Services Grid -->
+        <section id="services" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="max-w-2xl mb-12 lg:mb-16">
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">Our Services</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-navy-900 tracking-tight mb-4">Complete UK Freight &amp; Courier Solutions.</h2>
+                    <p class="text-slate-600 text-lg">Flexible, accountable transport tailored to keep your supply chain moving—whether it is an urgent spare part or a scheduled pallet run.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="p-7 rounded-xl border border-slate-200 bg-white hover:border-brand-accent hover:shadow-lg transition-all">
+                        <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Same Day Dedicated</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Immediate vehicle allocation straight from collection to delivery with zero depot sorting or co-loading.</p>
+                    </div>
+
+                    <div class="p-7 rounded-xl border border-slate-200 bg-white hover:border-brand-accent hover:shadow-lg transition-all">
+                        <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Pallet Delivery</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Single to multi-pallet consignments moved safely in LWB vans and Luton tail-lift vehicles across the UK.</p>
+                    </div>
+
+                    <div class="p-7 rounded-xl border border-slate-200 bg-white hover:border-brand-accent hover:shadow-lg transition-all">
+                        <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Scheduled &amp; Contract Runs</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Dependable daily or weekly multi-drop and point-to-point routes designed around your business hours.</p>
+                    </div>
+
+                    <div class="p-7 rounded-xl border border-slate-200 bg-white hover:border-brand-accent hover:shadow-lg transition-all">
+                        <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Fragile &amp; High-Value</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Single-driver chain of custody for sensitive electronics, medical supplies, legal files, and aerospace parts.</p>
+                    </div>
+
+                    <div class="p-7 rounded-xl border border-slate-200 bg-white hover:border-brand-accent hover:shadow-lg transition-all">
+                        <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Direct Nationwide Coverage</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Fast motorway access from Birmingham via the M6, M5, and M42 to reach any UK mainland postcode.</p>
+                    </div>
+
+                    <div class="p-7 rounded-xl border border-slate-200 bg-white hover:border-brand-accent hover:shadow-lg transition-all">
+                        <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">24/7 Out-of-Hours</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Nights, weekends, and bank holidays—our dispatch desk is ready whenever critical freight needs to move.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Us (Corporate Two-Column Feature) -->
+        <section id="about" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-xl bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1616431169559-b1d556536094?q=80&w=2070&auto=format&fit=crop" alt="Dedicated Courier Loading" class="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                        <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">Why SK1 Express</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-navy-900 tracking-tight mb-6">Direct Accountability From Collection to Signature.</h2>
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            Standard parcel networks route your freight through automated sorting hubs, risking delays and damage. With SK1 Express, one dedicated driver collects your consignment and drives straight to your destination—tracked live from dispatch to ePOD.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-slate-700"><strong class="text-navy-900">Exclusive Vehicle Use:</strong> No co-loading with other companies' freight.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-slate-700"><strong class="text-navy-900">Live GPS Tracking:</strong> Real-time progress updates available on request.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-slate-700"><strong class="text-navy-900">Instant Electronic POD:</strong> Digital signature and delivery time sent immediately.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fleet Specs -->
+        <section id="fleet" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
                 <div class="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
-                    <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">Vehicle Specifications</span>
-                    <h2 class="text-3xl md:text-5xl font-black tracking-tight mb-4">Fleet Capabilities.</h2>
-                    <p class="text-gray-400 text-lg">From single envelopes to multi-pallet industrial loads, we deploy the exact vehicle your consignment requires.</p>
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">Our Fleet</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-navy-900 tracking-tight mb-4">Vehicle Specifications.</h2>
+                    <p class="text-slate-600 text-lg">From urgent envelopes to heavy multi-pallet loads, we deploy the right vehicle for your consignment.</p>
                 </div>
-                
+
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-gray-900 border border-gray-800 p-6 md:p-8 rounded-2xl hover:border-brand-accent transition-colors">
-                        <h3 class="text-xl font-bold text-white mb-4 pb-4 border-b border-gray-800">Small Courier Van</h3>
-                        <ul class="space-y-3 text-sm text-gray-400 mb-6 font-medium">
-                            <li class="flex justify-between"><span>Max Payload</span> <strong class="text-white">400 kg</strong></li>
-                            <li class="flex justify-between"><span>Capacity</span> <strong class="text-white">1 Pallet</strong></li>
-                            <li class="flex justify-between"><span>Internal L</span> <strong class="text-white">1.5 meters</strong></li>
+                    <div class="border border-slate-200 rounded-xl p-6 bg-slate-50/60 hover:border-brand-accent transition-colors">
+                        <h3 class="text-lg font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Small Courier Van</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-4">
+                            <li class="flex justify-between"><span>Max Payload</span> <strong class="text-navy-900">400 kg</strong></li>
+                            <li class="flex justify-between"><span>Capacity</span> <strong class="text-navy-900">1 Pallet</strong></li>
+                            <li class="flex justify-between"><span>Internal Length</span> <strong class="text-navy-900">1.5 m</strong></li>
                         </ul>
-                        <p class="text-xs text-gray-500 leading-relaxed">Rapid urban deployment. Ideal for secure documents and loose cartons.</p>
-                    </div>
-                    
-                    <div class="bg-gray-900 border border-gray-800 p-6 md:p-8 rounded-2xl hover:border-brand-accent transition-colors">
-                        <h3 class="text-xl font-bold text-white mb-4 pb-4 border-b border-gray-800">Medium Van (SWB)</h3>
-                        <ul class="space-y-3 text-sm text-gray-400 mb-6 font-medium">
-                            <li class="flex justify-between"><span>Max Payload</span> <strong class="text-white">900 kg</strong></li>
-                            <li class="flex justify-between"><span>Capacity</span> <strong class="text-white">2 Pallets</strong></li>
-                            <li class="flex justify-between"><span>Internal L</span> <strong class="text-white">2.4 meters</strong></li>
-                        </ul>
-                        <p class="text-xs text-gray-500 leading-relaxed">The industry standard. Perfect for standard B2B freight and components.</p>
+                        <p class="text-xs text-slate-500">Ideal for urgent documents, boxes, and urban access.</p>
                     </div>
 
-                    <div class="bg-gray-900 border border-gray-800 p-6 md:p-8 rounded-2xl hover:border-brand-accent transition-colors">
-                        <h3 class="text-xl font-bold text-white mb-4 pb-4 border-b border-gray-800">Large Van (LWB)</h3>
-                        <ul class="space-y-3 text-sm text-gray-400 mb-6 font-medium">
-                            <li class="flex justify-between"><span>Max Payload</span> <strong class="text-white">1,200 kg</strong></li>
-                            <li class="flex justify-between"><span>Capacity</span> <strong class="text-white">3-4 Pallets</strong></li>
-                            <li class="flex justify-between"><span>Internal L</span> <strong class="text-white">3.3 meters</strong></li>
+                    <div class="border border-slate-200 rounded-xl p-6 bg-slate-50/60 hover:border-brand-accent transition-colors">
+                        <h3 class="text-lg font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Medium Van (SWB)</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-4">
+                            <li class="flex justify-between"><span>Max Payload</span> <strong class="text-navy-900">900 kg</strong></li>
+                            <li class="flex justify-between"><span>Capacity</span> <strong class="text-navy-900">2 Pallets</strong></li>
+                            <li class="flex justify-between"><span>Internal Length</span> <strong class="text-navy-900">2.4 m</strong></li>
                         </ul>
-                        <p class="text-xs text-gray-500 leading-relaxed">High volume transport for oversized lengths and bulk distribution.</p>
+                        <p class="text-xs text-slate-500">The B2B standard for palletised freight and parts.</p>
                     </div>
 
-                    <div class="bg-brand-accent p-6 md:p-8 rounded-2xl shadow-xl text-white">
-                        <h3 class="text-xl font-bold mb-4 pb-4 border-b border-white/20">Luton Tail-Lift</h3>
-                        <ul class="space-y-3 text-sm text-white/90 mb-6 font-medium">
+                    <div class="border border-slate-200 rounded-xl p-6 bg-slate-50/60 hover:border-brand-accent transition-colors">
+                        <h3 class="text-lg font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Large Van (LWB)</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-4">
+                            <li class="flex justify-between"><span>Max Payload</span> <strong class="text-navy-900">1,200 kg</strong></li>
+                            <li class="flex justify-between"><span>Capacity</span> <strong class="text-navy-900">3–4 Pallets</strong></li>
+                            <li class="flex justify-between"><span>Internal Length</span> <strong class="text-navy-900">3.3 m</strong></li>
+                        </ul>
+                        <p class="text-xs text-slate-500">Extra volume for long lengths and bulk loads.</p>
+                    </div>
+
+                    <div class="border border-navy-900 rounded-xl p-6 bg-navy-900 text-white shadow-lg">
+                        <h3 class="text-lg font-bold pb-3 mb-4 border-b border-white/15">Luton Tail-Lift</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-4">
                             <li class="flex justify-between"><span>Max Payload</span> <strong class="text-white">1,000 kg</strong></li>
                             <li class="flex justify-between"><span>Capacity</span> <strong class="text-white">6 Pallets</strong></li>
-                            <li class="flex justify-between"><span>Internal L</span> <strong class="text-white">4.0 meters</strong></li>
+                            <li class="flex justify-between"><span>Internal Length</span> <strong class="text-white">4.0 m</strong></li>
                         </ul>
-                        <p class="text-xs text-white/80 leading-relaxed">Equipped with mechanical tail-lift. Essential for heavy machinery and site deliveries.</p>
+                        <p class="text-xs text-slate-400">Mechanical tail-lift for heavy machinery and site drops.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Birmingham Coverage & FAQ -->
-        <section id="faq" class="py-16 lg:py-24 bg-white border-b border-gray-200">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-16">
-                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
-                    
-                    <!-- Left: Coverage & Map -->
+        <!-- Sectors -->
+        <section id="sectors" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">Industries</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-navy-900 tracking-tight mb-4">Sectors We Support.</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="aspect-video overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?q=80&w=2070&auto=format&fit=crop" alt="Automotive & Manufacturing" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">Automotive &amp; Manufacturing</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Line-stopping component deliveries to prevent costly production downtime.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="aspect-video overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=2079&auto=format&fit=crop" alt="Aviation & Aerospace" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">Aviation &amp; Aerospace</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">AOG-ready logistics with secure handling for time-critical aircraft components.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="aspect-video overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1587370560942-ad2a04eabb6d?q=80&w=2070&auto=format&fit=crop" alt="Medical & Pharmaceutical" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">Medical &amp; Pharma</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Direct movement of laboratory samples, pharmaceuticals, and medical equipment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coverage & FAQ -->
+        <section id="faq" class="py-16 lg:py-24 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
                     <div>
-                        <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">Our Base</span>
-                        <h2 class="text-3xl md:text-4xl font-black text-brand-dark mb-6">Midlands Based.<br/>Nationwide Reach.</h2>
-                        <p class="text-gray-600 mb-8 leading-relaxed">Strategically headquartered in Birmingham, we have immediate access to the M6, M5, and M42 corridors. This allows us to dispatch vehicles rapidly across the West Midlands and deliver anywhere in the UK mainland on the exact same day.</p>
-                        
-                        <!-- Auto-Adjusting Map Placeholder -->
-                        <div class="aspect-video md:aspect-[4/3] w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shadow-lg">
-                            <iframe 
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d155355.84594639906!2d-2.0298717833076135!3d52.49692482315802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870942d1b417173%3A0xca81fef0aeee7998!2sBirmingham!5e0!3m2!1sen!2suk!4v1700000000000!5m2!1sen!2suk" 
-                                width="100%" 
-                                height="100%" 
-                                style="border:0;" 
-                                allowfullscreen="" 
-                                loading="lazy" 
+                        <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">Our Base</span>
+                        <h2 class="text-3xl font-black text-navy-900 mb-4">Midlands Based. Nationwide Reach.</h2>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Headquartered in Birmingham with immediate links to the M6, M5, and M42 corridors for rapid collection across the West Midlands and same-day UK mainland delivery.</p>
+                        <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d155355.84594639906!2d-2.0298717833076135!3d52.49692482315802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870942d1b417173%3A0xca81fef0aeee7998!2sBirmingham!5e0!3m2!1sen!2suk!4v1700000000000!5m2!1sen!2suk"
+                                width="100%"
+                                height="100%"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade">
                             </iframe>
                         </div>
                     </div>
 
-                    <!-- Right: Native HTML FAQ Accordion -->
-                    <div class="pt-8 lg:pt-0">
-                        <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">Information</span>
-                        <h2 class="text-3xl md:text-4xl font-black text-brand-dark mb-8">Operational FAQs</h2>
-                        <div class="space-y-4">
-                            <details class="group bg-gray-50 border border-gray-200 rounded-xl p-5 md:p-6 open:bg-white open:shadow-lg transition-all cursor-pointer" open>
-                                <summary class="font-bold text-brand-dark flex justify-between items-center text-base md:text-lg">
+                    <div>
+                        <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">FAQs</span>
+                        <h2 class="text-3xl font-black text-navy-900 mb-6">Operational Questions</h2>
+                        <div class="space-y-3">
+                            <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5 open:bg-white open:shadow-sm transition-all cursor-pointer" open>
+                                <summary class="font-bold text-navy-900 flex justify-between items-center">
                                     How fast can you collect my freight?
                                     <svg class="w-5 h-5 text-brand-accent group-open:rotate-180 transition-transform flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </summary>
-                                <p class="text-gray-600 mt-4 leading-relaxed font-medium">In the West Midlands and major UK cities, our target collection time is within 60 minutes of booking confirmation. Regional collections vary slightly but are always prioritized for immediate dispatch.</p>
+                                <p class="text-slate-600 text-sm mt-3 leading-relaxed">In the West Midlands and major UK cities, our target collection time is within 60 minutes of booking confirmation.</p>
                             </details>
-
-                            <details class="group bg-gray-50 border border-gray-200 rounded-xl p-5 md:p-6 open:bg-white open:shadow-lg transition-all cursor-pointer">
-                                <summary class="font-bold text-brand-dark flex justify-between items-center text-base md:text-lg">
+                            <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5 open:bg-white open:shadow-sm transition-all cursor-pointer">
+                                <summary class="font-bold text-navy-900 flex justify-between items-center">
                                     Are my goods insured in transit?
                                     <svg class="w-5 h-5 text-brand-accent group-open:rotate-180 transition-transform flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </summary>
-                                <p class="text-gray-600 mt-4 leading-relaxed font-medium">Yes. Every dedicated delivery is automatically covered by our standard Goods in Transit (GIT) insurance. If you are shipping highly valuable technical assets, extended cover can easily be arranged.</p>
+                                <p class="text-slate-600 text-sm mt-3 leading-relaxed">Yes. Every dedicated delivery is covered by our standard Goods in Transit (GIT) insurance, with extended cover available on request.</p>
                             </details>
-
-                            <details class="group bg-gray-50 border border-gray-200 rounded-xl p-5 md:p-6 open:bg-white open:shadow-lg transition-all cursor-pointer">
-                                <summary class="font-bold text-brand-dark flex justify-between items-center text-base md:text-lg">
+                            <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5 open:bg-white open:shadow-sm transition-all cursor-pointer">
+                                <summary class="font-bold text-navy-900 flex justify-between items-center">
                                     Do you operate outside normal hours?
                                     <svg class="w-5 h-5 text-brand-accent group-open:rotate-180 transition-transform flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </summary>
-                                <p class="text-gray-600 mt-4 leading-relaxed font-medium">Logistics does not sleep. Our dispatch team and driver network operate 24 hours a day, 7 days a week, 365 days a year to support your critical supply chain needs.</p>
+                                <p class="text-slate-600 text-sm mt-3 leading-relaxed">Yes. Our dispatch team and drivers operate 24 hours a day, 7 days a week, 365 days a year.</p>
                             </details>
-                            
-                            <details class="group bg-gray-50 border border-gray-200 rounded-xl p-5 md:p-6 open:bg-white open:shadow-lg transition-all cursor-pointer">
-                                <summary class="font-bold text-brand-dark flex justify-between items-center text-base md:text-lg">
+                            <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5 open:bg-white open:shadow-sm transition-all cursor-pointer">
+                                <summary class="font-bold text-navy-900 flex justify-between items-center">
                                     Will my goods be mixed with other deliveries?
                                     <svg class="w-5 h-5 text-brand-accent group-open:rotate-180 transition-transform flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </summary>
-                                <p class="text-gray-600 mt-4 leading-relaxed font-medium">Absolutely not. We operate a strict dedicated vehicle policy. Once your freight is loaded, the vehicle drives straight to your receiver with zero co-loading or cross-docking.</p>
+                                <p class="text-slate-600 text-sm mt-3 leading-relaxed">No. We operate a strict dedicated vehicle policy—zero co-loading or cross-docking.</p>
                             </details>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
 
-        <!-- Quote Form Section -->
-        <section id="quote" class="py-16 lg:py-24 bg-brand-light">
-            <div class="max-w-4xl mx-auto px-6 lg:px-12 xl:px-16">
-                <div class="bg-white rounded-3xl shadow-xl p-8 sm:p-12 border border-gray-200">
-                    
-                    <div class="mb-10 text-center">
-                        <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">Fast Response</span>
-                        <h2 class="text-3xl md:text-4xl font-black text-brand-dark mb-4">Initiate Urgent Transit.</h2>
-                        <p class="text-gray-500 text-lg">Enter your consignment details below for an immediate pricing structure and vehicle allocation.</p>
+        <!-- Quote Form Section (All IDs preserved) -->
+        <section id="quote" class="py-16 lg:py-24 bg-navy-900">
+            <div class="max-w-4xl mx-auto px-6 lg:px-10">
+                <div class="bg-white rounded-2xl shadow-2xl p-8 sm:p-12">
+                    <div class="mb-8 text-center">
+                        <span class="text-brand-accent font-bold uppercase tracking-widest text-xs block mb-2">Fast Response</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-navy-900 mb-3">Request an Urgent Quote.</h2>
+                        <p class="text-slate-600">Enter your consignment details below for an immediate price and vehicle allocation.</p>
                     </div>
 
                     <form class="space-y-6" id="quoteForm">
@@ -348,27 +439,41 @@
 
                         <div class="grid md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-bold text-brand-dark mb-2">Collection Postcode</label>
-                                <input type="text" id="collection" class="w-full bg-gray-50 border border-gray-200 text-brand-dark p-4 rounded-xl font-bold focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition shadow-sm" placeholder="e.g. B1 1AA" required maxlength="8" />
-                                <p id="col-error" class="text-red-500 text-xs mt-2 hidden font-bold">Invalid UK Postcode format.</p>
+                                <label class="block text-sm font-bold text-navy-900 mb-2">Collection Postcode</label>
+                                <input type="text" id="collection" class="w-full bg-slate-50 border border-slate-300 text-navy-900 p-4 rounded-lg font-bold focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition" placeholder="e.g. B1 1AA" required maxlength="8" />
+                                <p id="col-error" class="text-red-600 text-xs mt-2 hidden font-bold">Invalid UK Postcode format.</p>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-brand-dark mb-2">Delivery Postcode</label>
-                                <input type="text" id="delivery" class="w-full bg-gray-50 border border-gray-200 text-brand-dark p-4 rounded-xl font-bold focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition shadow-sm" placeholder="e.g. EC1A 1BB" required maxlength="8" />
-                                <p id="del-error" class="text-red-500 text-xs mt-2 hidden font-bold">Invalid UK Postcode format.</p>
+                                <label class="block text-sm font-bold text-navy-900 mb-2">Delivery Postcode</label>
+                                <input type="text" id="delivery" class="w-full bg-slate-50 border border-slate-300 text-navy-900 p-4 rounded-lg font-bold focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition" placeholder="e.g. EC1A 1BB" required maxlength="8" />
+                                <p id="del-error" class="text-red-600 text-xs mt-2 hidden font-bold">Invalid UK Postcode format.</p>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-brand-dark mb-2">Consignment Details (Weight / Dims)</label>
-                            <textarea id="cargo" class="w-full bg-gray-50 border border-gray-200 text-brand-dark p-4 rounded-xl font-medium focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition h-28 shadow-sm resize-none" placeholder="e.g. 1 x Standard Pallet, 450kg total. Automotive parts." required></textarea>
+                            <label class="block text-sm font-bold text-navy-900 mb-2">Consignment Details (Weight / Dims)</label>
+                            <textarea id="cargo" class="w-full bg-slate-50 border border-slate-300 text-navy-900 p-4 rounded-lg font-medium focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition h-28 resize-none" placeholder="e.g. 1 x Standard Pallet, 450kg total. Automotive parts." required></textarea>
                         </div>
-                        <button type="submit" id="submitBtn" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-black text-lg py-5 rounded-xl transition-all shadow-lg shadow-brand-accent/30 flex justify-center items-center gap-2 uppercase tracking-wide">
+                        <button type="submit" id="submitBtn" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-lg py-4 rounded-lg transition-colors shadow-lg shadow-brand-accent/25">
                             Submit Request to Dispatch
                         </button>
                     </form>
                 </div>
             </div>
         </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div>
+                <span class="text-white font-bold">SK1 Express Ltd</span> &copy; {new Date().getFullYear()}. Dedicated Same Day Couriers, Birmingham &amp; UK.
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="tel:+441210000000" class="hover:text-white transition-colors">0121 000 0000</a>
+                <a href="mailto:enquiries@sk1express.uk" class="hover:text-white transition-colors">enquiries@sk1express.uk</a>
+            </div>
+        </div>
+    </footer>
 
         <!-- Javascript Logic: API & Mobile Menu -->
         <script is:inline>
